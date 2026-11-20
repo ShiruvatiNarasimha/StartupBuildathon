@@ -1,0 +1,73 @@
+/* Keyframes used by the shared primitives. Durations and easings come from the tokens. */
+
+@theme {
+  --animate-accordion-down: accordion-down 250ms var(--ease-out);
+  --animate-accordion-up: accordion-up 250ms var(--ease-out);
+  --animate-sheet-in: sheet-in 300ms var(--ease-out);
+  --animate-sheet-out: sheet-out 200ms var(--ease-out);
+  --animate-fade-in: fade-in 150ms linear;
+  --animate-fade-out: fade-out 150ms linear;
+  --animate-menu-in: menu-in 150ms var(--ease-out);
+  --animate-menu-out: fade-out 100ms linear;
+  --animate-dialog-in: dialog-in 200ms var(--ease-out);
+  --animate-dialog-out: fade-out 120ms linear;
+
+  /* Menus, popovers and tooltips grow from their trigger, a few pixels only. */
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+  }
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes sheet-out {
+    to {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+}

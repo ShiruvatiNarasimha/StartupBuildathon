@@ -1,0 +1,217 @@
+/*
+ * Ledgerline design tokens: the single source for color, type, radius, shadow and motion.
+ * tokens.ts mirrors the raw values for SVG charts, Shiki and OG images. Keep the two in sync.
+ *
+ * Direction: a Swiss ledger. White paper, near-black ink, hairline rules, and one red ink
+ * reserved for failures, losses and the single mark that matters.
+ */
+
+@theme {
+  /* Only our palette exists. Tailwind's default colors are removed. */
+  --color-*: initial;
+  --color-ink: #0e0f0c;
+  --color-ink-2: #1a1b18;
+  --color-ink-3: #262723;
+  --color-paper: #fafaf7;
+  --color-card: #ffffff;
+  --color-wash: #f2f2ee;
+  --color-line: #e4e4de;
+  --color-line-strong: #cdcdc5;
+  /* Secondary text on paper: 7.7:1. Muted captions: 5.4:1 (5.0:1 on wash). */
+  --color-body: #4f514b;
+  --color-muted: #666861;
+  --color-data-grey: #c2c3bb;
+  /* Red ink. As a mark it clears 3:1 everywhere; as text use signal-text or signal-on-ink. */
+  --color-signal: #e2412d;
+  --color-signal-text: #bc2f1f;
+  --color-signal-on-ink: #ff7262;
+  --color-mist: #a5a79f;
+  --color-line-on-ink: rgb(255 255 255 / 0.1);
+  --color-white: #ffffff;
+
+  --radius-*: initial;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 14px;
+
+  --shadow-*: initial;
+  /* One real shadow per viewport: the product window. */
+  --shadow-window: 0 1px 1px rgb(14 15 12 / 0.04), 0 10px 24px -12px rgb(14 15 12 / 0.1), 0 40px 80px -32px rgb(14 15 12 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(14 15 12 / 0.05), 0 8px 24px -12px rgb(14 15 12 / 0.12);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* 1200px of content plus 40px side padding on each side. */
+  --container-page: 80rem;
+}
+
+/*
+ * Surface-aware colors. A block sets data-surface="paper" | "wash" | "ink",
+ * and everything inside reads these, so components never branch on theme.
+ */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-fg: var(--fg);
+  --color-fg-body: var(--fg-body);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-accent: var(--accent-text);
+  --color-mark: var(--mark);
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    /* Motion. Mirrored in tokens.ts for Motion components. */
+    --dur-micro: 150ms;
+    --dur-base: 300ms;
+    --dur-reveal: 600ms;
+    --dur-story: 800ms;
+    --stagger: 60ms;
+
+    /* 0 at a 390px viewport, 1rem at 1280px. Drives the fluid type scale. */
+    --fluid: calc((100vw - 24.375rem) / 55.625);
+
+    /* Archivo's width axis: semi-condensed for headlines, a touch wider for small headings. */
+    --display-stretch: 88%;
+  }
+
+  :root,
+  [data-surface="paper"] {
+    --surface: var(--color-paper);
+    --raised: var(--color-card);
+    --sunken: var(--color-wash);
+    --fg: var(--color-ink);
+    --fg-body: var(--color-ink-2);
+    --fg-secondary: var(--color-body);
+    --fg-muted: var(--color-muted);
+    --hairline: var(--color-line);
+    --hairline-strong: var(--color-line-strong);
+    --accent-text: var(--color-signal-text);
+    --mark: var(--color-signal);
+  }
+
+  [data-surface="wash"] {
+    --surface: var(--color-wash);
+    --raised: var(--color-card);
+    --sunken: var(--color-paper);
+    --fg: var(--color-ink);
+    --fg-body: var(--color-ink-2);
+    --fg-secondary: var(--color-body);
+    --fg-muted: var(--color-muted);
+    --hairline: #dcdcd5;
+    --hairline-strong: var(--color-line-strong);
+    --accent-text: var(--color-signal-text);
+    --mark: var(--color-signal);
+  }
+
+  [data-surface="ink"] {
+    --surface: var(--color-ink);
+    --raised: var(--color-ink-2);
+    --sunken: #080907;
+    --fg: var(--color-paper);
+    --fg-body: #e6e7e1;
+    --fg-secondary: var(--color-mist);
+    --fg-muted: var(--color-mist);
+    --hairline: var(--color-line-on-ink);
+    --hairline-strong: rgb(255 255 255 / 0.2);
+    --accent-text: var(--color-signal-on-ink);
+    --mark: var(--color-signal);
+  }
+}
+
+/*
+ * Type scale. Each role interpolates from its mobile size at 390px to its
+ * desktop size at 1280px, so tablet widths never jump.
+ */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2.75rem, calc(2.75rem + 2.25 * var(--fluid)), 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2rem, calc(2rem + 1.25 * var(--fluid)), 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+/* Chapter titles inside a section: between h2 and h3. */
+@utility type-chapter {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 90%;
+  font-size: clamp(1.625rem, calc(1.625rem + 0.5 * var(--fluid)), 2.125rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 94%;
+  font-size: clamp(1.25rem, calc(1.25rem + 0.25 * var(--fluid)), 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@utility type-number {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2.5rem, calc(2.5rem + 1 * var(--fluid)), 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility type-body-l {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.0625rem, calc(1.0625rem + 0.1875 * var(--fluid)), 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.9375rem, calc(0.9375rem + 0.0625 * var(--fluid)), 1rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Mono, sentence case. Replaces uppercase "eyebrows". */
+@utility type-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0;
+}
+
+@utility type-data {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(0.75rem, calc(0.75rem + 0.0625 * var(--fluid)), 0.8125rem);
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}

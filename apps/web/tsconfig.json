@@ -1,0 +1,27 @@
+{
+  "extends": "@ledgerline/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
+  "exclude": [
+    "node_modules",
+    // Sections cut in the October 2026 rebuild. Nothing imports them and their content keys are gone.
+    "components/sections/00-announcement.tsx",
+    "components/sections/dismiss-announcement.tsx",
+    "components/sections/03-agents.tsx",
+    "components/sections/06-insight.tsx",
+    "components/sections/08-product.tsx",
+    "components/sections/11-why-now.tsx",
+    "components/sections/12-for-teams.tsx",
+    "components/sections/13-trust.tsx",
+    "components/sections/15-manifesto.tsx",
+    "components/visuals/agent-stream.tsx",
+    "components/visuals/for-teams-tabs.tsx",
+    "components/visuals/story-panels.tsx",
+    "components/visuals/bento",
+    "components/visuals/story"
+  ]
+}

@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# turbo
+.turbo/
+
+# playwright
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# env
+.env
+.env*.local
+
+# misc
+.DS_Store
+*.log
+.vercel
+
+# checkpoint screenshots (QA set is committed separately in Phase 7)
+apps/web/screenshots/

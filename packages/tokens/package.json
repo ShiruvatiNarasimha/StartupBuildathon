@@ -1,0 +1,17 @@
+{
+  "name": "@ledgerline/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./tokens.ts",
+    "./tokens.css": "./tokens.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@ledgerline/typescript-config": "workspace:*",
+    "typescript": "^6.0.3"
+  }
+}
