@@ -14,12 +14,15 @@ export function Report() {
     <Section id={report.id} theme="wash" aria-labelledby={headingId(report.id)} className="border-t border-hairline">
       <Container className="flex flex-col gap-10 lg:gap-14">
         <SectionHeading id={headingId(report.id)} title={report.title} intro={report.sub}>
-          <div>
+          <div className="flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
               <a href={report.cta.href}>
                 {report.cta.label}
                 <ArrowRight aria-hidden strokeWidth={1.5} />
               </a>
+            </Button>
+            <Button asChild variant="secondary" size="lg">
+              <a href="/report">Run live audit now</a>
             </Button>
           </div>
         </SectionHeading>

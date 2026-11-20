@@ -23,6 +23,18 @@ export function DemoBanner() {
       </p>
       <div className="ml-auto flex shrink-0 items-center gap-1">
         <Link
+          href="/report"
+          className="hidden h-7 items-center rounded-[6px] border border-hairline-strong px-2.5 font-mono text-[11.5px] text-fg transition-colors duration-(--dur-micro) hover:bg-fg/10 sm:inline-flex"
+        >
+          Live Agent Lab
+        </Link>
+        <Link
+          href="/workspace"
+          className="hidden h-7 items-center rounded-[6px] px-2.5 font-mono text-[11.5px] text-fg-secondary transition-colors duration-(--dur-micro) hover:bg-fg/10 hover:text-fg md:inline-flex"
+        >
+          Live Workspace
+        </Link>
+        <Link
           href={banner.back.href}
           className="hidden h-7 items-center rounded-[6px] px-2.5 text-fg-secondary transition-colors duration-(--dur-micro) hover:bg-fg/10 hover:text-fg sm:inline-flex"
         >

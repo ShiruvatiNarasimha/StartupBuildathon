@@ -48,7 +48,7 @@ test("valid submission reaches the webhook and shows the success state", async (
   await fill(page, { email: "dev@example.com", url: "https://docs.example.com", category: "Auth" });
   await page.getByRole("button", { name: "Get my free Agent Report" }).click();
   await expect(page.getByText("Report queued.")).toBeVisible();
-  await expect(page.getByText("We'll email you within [REPORT_SLA].")).toBeVisible();
+  await expect(page.getByText("We'll email you within 24 hours.")).toBeVisible();
   expect(received).toContainEqual(
     expect.objectContaining({ email: "dev@example.com", url: "https://docs.example.com", category: "Auth" }),
   );

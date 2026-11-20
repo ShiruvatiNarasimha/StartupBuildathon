@@ -1,0 +1,20 @@
+{
+  "name": "@ledgerline/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@ledgerline/typescript-config": "workspace:*",
+    "typescript": "^6.0.3"
+  }
+}

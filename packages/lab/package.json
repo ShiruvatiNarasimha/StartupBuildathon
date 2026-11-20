@@ -1,0 +1,23 @@
+{
+  "name": "@ledgerline/lab",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "@ledgerline/core": "workspace:*",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@ledgerline/typescript-config": "workspace:*",
+    "@types/node": "^24",
+    "typescript": "^6.0.3"
+  }
+}

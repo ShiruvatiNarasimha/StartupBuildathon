@@ -12,6 +12,10 @@
     "screenshots": "playwright test --grep @screenshot"
   },
   "dependencies": {
+    "@ledgerline/core": "workspace:*",
+    "@ledgerline/db": "workspace:*",
+    "@ledgerline/lab": "workspace:*",
+    "@ledgerline/sdk": "workspace:*",
     "@ledgerline/tokens": "workspace:*",
     "@ledgerline/ui": "workspace:*",
     "lucide-react": "^1.53.0",

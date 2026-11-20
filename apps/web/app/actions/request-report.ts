@@ -1,7 +1,11 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { z } from "zod";
+import type { AgentReportRecord } from "@ledgerline/core";
+import { getEventBus, saveReport } from "@ledgerline/db";
+import { executeAgentReportAudit, isGeminiConfigured, LAB_AGENT_MODEL, LAB_DIAGNOSIS_MODEL } from "@ledgerline/lab";
 import { landing } from "@/content/landing";
 import { allowRequest } from "@/lib/rate-limit";
 
@@ -21,6 +25,7 @@ type Field = keyof z.infer<typeof schema>;
 export type ReportFormState = {
   status: "idle" | "invalid" | "error" | "success";
   message?: string;
+  reportId?: string;
   fieldErrors?: Partial<Record<Field, string>>;
   /** Echoed back so a server-rendered (no-JavaScript) retry keeps what was typed. */
   values?: Partial<Record<Field, string>>;
@@ -65,21 +70,75 @@ export async function requestReport(_previous: ReportFormState, data: FormData):
       return { status: "error", message: errors.server, values };
     }
     console.log(JSON.stringify({ event: "report_request", ...payload }));
-    return { status: "success" };
+  } else {
+    try {
+      const response = await fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) throw new Error(`Webhook responded ${response.status}`);
+    } catch (error) {
+      console.error(JSON.stringify({ event: "report_request_failed", reason: String(error) }));
+      return { status: "error", message: errors.server, values };
+    }
   }
 
-  try {
-    const response = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000),
+  // Launch a real live Gemini Agent Report right away for non-placeholder URLs.
+  let reportId: string | undefined;
+  const hostname = new URL(parsed.data.url).hostname.toLowerCase();
+  const isSyntheticTestHost = hostname === "example.com" || hostname.endsWith(".example.com");
+  if (isGeminiConfigured() && !isSyntheticTestHost) {
+    reportId = `rep_${randomUUID().replace(/-/g, "").slice(0, 12)}`;
+    const cleanHost = hostname.replace(/^(www|docs|developers|api)\./i, "");
+    const base = cleanHost.split(".")[0] ?? "Product";
+    const productName = base.charAt(0).toUpperCase() + base.slice(1);
+    const initialReport: AgentReportRecord = {
+      id: reportId,
+      targetUrl: parsed.data.url,
+      productName,
+      category: parsed.data.category,
+      targetKind: "external",
+      status: "queued",
+      createdAt: new Date().toISOString(),
+      completedAt: null,
+      modelsUsed: [LAB_AGENT_MODEL, LAB_DIAGNOSIS_MODEL],
+      activePatches: [],
+      probe: null,
+      efficacy: null,
+      propensity: null,
+      propensityBreakdown: [],
+      medianTurns: null,
+      medianTokens: null,
+      medianDurationMs: null,
+      wastedRequestsPerTask: null,
+      trials: [],
+      clusters: [],
+      fixes: [],
+      executiveSummary: null,
+      errorMessage: null,
+      baselineReportId: null,
+    };
+    saveReport(initialReport);
+    let latestStatus = initialReport.status;
+    void executeAgentReportAudit({
+      report: initialReport,
+      onUpdate: (updated) => {
+        latestStatus = updated.status;
+        saveReport(updated);
+      },
+      onProgress: (message, trial) => {
+        getEventBus().emit({
+          kind: "report_progress",
+          reportId: reportId!,
+          status: latestStatus,
+          message,
+          trial,
+        });
+      },
     });
-    if (!response.ok) throw new Error(`Webhook responded ${response.status}`);
-  } catch (error) {
-    console.error(JSON.stringify({ event: "report_request_failed", reason: String(error) }));
-    return { status: "error", message: errors.server, values };
   }
 
-  return { status: "success" };
+  return { status: "success", reportId };
 }

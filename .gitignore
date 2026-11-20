@@ -25,6 +25,7 @@ playwright/.cache/
 .DS_Store
 *.log
 .vercel
+.data/
 
 # checkpoint screenshots (QA set is committed separately in Phase 7)
 apps/web/screenshots/

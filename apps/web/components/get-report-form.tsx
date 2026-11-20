@@ -86,6 +86,11 @@ export function GetReportForm() {
             <FunnelMark />
             <p className="type-h3 text-fg">{getReport.success.title}</p>
             <p className="type-body text-fg-secondary">{getReport.success.body}</p>
+            {state.reportId ? (
+              <Button asChild size="lg">
+                <a href={`/reports/${state.reportId}`}>Watch your live Agent Report</a>
+              </Button>
+            ) : null}
           </m.div>
         ) : (
           <m.form
